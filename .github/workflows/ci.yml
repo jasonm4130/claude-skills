@@ -77,7 +77,7 @@ jobs:
       - name: Read the pinned Go toolchain
         id: gotoolchain
         run: echo "version=$(sed -n 's/^toolchain go//p' plugins/gates/go/go.mod)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ steps.gotoolchain.outputs.version }}
           cache-dependency-path: plugins/gates/go/go.mod
